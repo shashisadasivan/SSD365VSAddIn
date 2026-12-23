@@ -44,7 +44,7 @@ __Support for VS2022 & VS2026 (UDE) added__
 
 Install from GitHub:
 ```Powershell
-iex (iwr "https://raw.githubusercontent.com/shashisadasivan/SSD365VSAddIn/UDE/VS2026UDE/install.ps1" -UseBasicParsing).Content
+iex (iwr "https://raw.githubusercontent.com/shashisadasivan/SSD365VSAddIn/master/VS2026UDE/install.ps1" -UseBasicParsing).Content
 ```
 
 Or install from a local clone of this repository:

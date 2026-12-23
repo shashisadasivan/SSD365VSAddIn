@@ -1,7 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [switch]$Local,
-    [string]$Branch = "UDE",
+    [string]$Branch = "master",
     [switch]$Uninstall,
     [string]$Vs2026ExtensionPath
 )

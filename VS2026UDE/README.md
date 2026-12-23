@@ -21,7 +21,7 @@ Open **PowerShell as Administrator** (required because `AddinExtensions` is norm
 ### Install from GitHub
 
 ```powershell
-iex (iwr "https://raw.githubusercontent.com/shashisadasivan/SSD365VSAddIn/UDE/VS2026UDE/install.ps1" -UseBasicParsing).Content
+iex (iwr "https://raw.githubusercontent.com/shashisadasivan/SSD365VSAddIn/master/VS2026UDE/install.ps1" -UseBasicParsing).Content
 ```
 
 ### Install from Local Clone / Build
