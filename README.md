@@ -4,10 +4,18 @@ These can only be done from the designer windows of the source objects
 
 __Version support__: 10.0.10 and higher. If you want to install this for a system prior to 10.0.10, then see the __How to install__ section
 
-__VS 2019__: For VS2019, select the VS2019 branch and follow details from there and manually install
+## Choose Your Version
 
-__Support for VS2022 added__
+| Target Environment | Folder / Instructions |
+| --- | --- |
+| **Visual Studio 2026 (18.x) — UDE** | [How to install for Visual Studio 2026 (UDE)](#visual-studio-2026-ude-environments) · [`VS2026UDE/README.md`](VS2026UDE/README.md) (uses `AddinExtensions`, ships only `SSD365VSAddIn.dll`) |
+| **Visual Studio 2022 / Cloud-Hosted Dev VMs** | [How to install for VS 2022 / Cloud-Hosted Dev VMs](#visual-studio-2022--cloud-hosted-dev-vms) |
+| **Visual Studio 2019** | Select the `VS2019` branch and follow details from there |
+
+__Support for VS2022 & VS2026 (UDE) added__
 * [How to install the extension](#how-to-install-the-extension)
+  * [Visual Studio 2026 (UDE Environments)](#visual-studio-2026-ude-environments)
+  * [Visual Studio 2022 / Cloud-Hosted Dev VMs](#visual-studio-2022--cloud-hosted-dev-vms)
 * [Features](#features)
   * [Settings based object creation](#settings-based-object-creation)
   * [Create Code extension](#create-code-extension)
@@ -27,6 +35,46 @@ __Support for VS2022 added__
   * [Convert RunBaseBatch to SysOperation](#convert-runbasebatch-to-sysoperation)
   
 # How to install the extension
+
+## Visual Studio 2026 (UDE Environments)
+
+> **Important UDE Note:** In UDE environments, `DynamicsDevConfig.xml` is **not** used for `AddInPaths`. Add-ins are loaded directly from the Dynamics 365 extension's `AddinExtensions` folder, and **only `SSD365VSAddIn.dll`** should be placed there (do **not** copy `Microsoft.VisualStudio.*`, `envdte*.dll`, `Microsoft.Dynamics.*`, or `Newtonsoft.Json.dll`, as extra SDK/interop DLLs cause MEF loading to fail).
+
+**Option 1: Run from PowerShell script (Recommended — run as Administrator)**
+
+Install from GitHub:
+```Powershell
+iex (iwr "https://raw.githubusercontent.com/shashisadasivan/SSD365VSAddIn/UDE/VS2026UDE/install.ps1" -UseBasicParsing).Content
+```
+
+Or install from a local clone of this repository:
+```Powershell
+.\VS2026UDE\install.ps1 -Local
+```
+
+To uninstall:
+```Powershell
+.\VS2026UDE\install.ps1 -Uninstall
+```
+
+**Option 2: Manual installation**
+1. Download **only** [`VS2026UDE/OutputDlls/SSD365VSAddIn.dll`](VS2026UDE/OutputDlls/SSD365VSAddIn.dll).
+2. Locate your Visual Studio 2026 Dynamics 365 extension folder containing `Microsoft.Dynamics.Framework.Tools.Extensibility.17.0.dll`:
+   - `C:\Program Files\Microsoft Visual Studio\18\<Edition>\Common7\IDE\Extensions\<folder>\`
+   - or `%LocalAppData%\Microsoft\VisualStudio\18*\Extensions\<folder>\` (for per-user installs)
+3. Open (or create) the **`AddinExtensions`** subfolder inside that extension folder.
+4. Copy **`SSD365VSAddIn.dll`** into `AddinExtensions` (Administrator privileges are required for `Program Files`).
+5. Right-click `SSD365VSAddIn.dll` > **Properties** > check **Unblock** (if downloaded from the internet) and click **OK**.
+6. Restart **Visual Studio 2026**.
+
+**Where to find the menus & settings**
+- **Main menu add-ins**: **`Extensions` > `Dynamics 365` > `Addins`**
+- **Designer context menu add-ins**: Right-click elements inside **Table**, **Form**, **Class**, or **Security** designer windows (not Solution Explorer).
+- **Model settings & templates**: When `AddinExtensions` is read-only (non-admin VS 2026), settings (`SSD365VSAddIn_<ModelName>.json`) and templates are stored under `%LocalAppData%\SSD365VSAddIn`.
+
+For build instructions and troubleshooting, see [`VS2026UDE/README.md`](VS2026UDE/README.md).
+
+## Visual Studio 2022 / Cloud-Hosted Dev VMs
 
 **Option 1: Run from powershell script**
   ```Powershell
